@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
 <link rel="stylesheet" href="css/story.css">
 </head>
 <body>
@@ -23,7 +24,7 @@
   <!-- ============ OPENER ============ -->
   <header class="hero">
     <img class="hero-img" src="assets/img/hero.jpg" width="2400" height="1600"
-         alt="Kent State players lift the Wagon Wheel over their heads after beating Akron on Oct. 24, 2026."
+         alt="Kent State players hoist the Wagon Wheel above a crowd of teammates and fans at Dix Stadium after beating Akron."
          fetchpriority="high">
     <div class="hero-text">
       <p class="kicker">Kent State Football · 2026</p>
@@ -31,55 +32,77 @@
       <p class="dek">Under Mark Carney, Kent State football is built on former players, local talent and the traditions that bind the program together.</p>
       <p class="byline">Photos by Derek Galperin, Bob Christy and TJ Laryea · Story by Ethan Lachinski</p>
     </div>
+    <p class="hero-cap">The Wagon Wheel after the Oct. 24 win over Akron. <em>TJ Laryea</em></p>
     <p class="hint" aria-hidden="true">Scroll</p>
   </header>
 
-  <!-- ============ SCROLLY 1: A FRESH START ============
-       Each .step's data-f is the index of the photo the stage shows.
-       Between steps the stage crossfades in proportion to scroll. -->
+  <!-- ============ SCROLLY 1: A FRESH START ============ -->
   <section class="scrolly" aria-label="A fresh start in Kent">
     <div class="stage" aria-hidden="true">
-      <img src="assets/img/s1-carney-practice.jpg" alt="" width="2400" height="1600">
-      <img src="assets/img/s2-carney-wofford.jpg" alt="" width="2400" height="1600" loading="lazy">
-      <img src="assets/img/s3-morning-greeting.jpg" alt="" width="2400" height="1600" loading="lazy">
-      <img src="assets/img/s4-family-stands.jpg" alt="" width="2400" height="1600" loading="lazy">
-      <img src="assets/img/s5-back-to-work.jpg" alt="" width="2400" height="1600" loading="lazy">
+      <img src="assets/img/s1-carney-practice.jpg" alt="" width="2400" height="1600" style="object-position:47% 40%">
+      <img src="assets/img/s2-carney-wofford.jpg" alt="" width="2400" height="1600" loading="lazy" style="object-position:70% 40%">
+      <img src="assets/img/s3-huddle.jpg" alt="" width="2400" height="1600" loading="lazy">
+      <img src="assets/img/s4-umbrellas.jpg" alt="" width="2400" height="1244" loading="lazy">
+      <img src="assets/img/s5-stairs.jpg" alt="" width="2400" height="958" loading="lazy" style="object-position:52% 50%">
       <p class="stage-count"><span data-n>01</span> / 05</p>
     </div>
     <div class="steps">
       <div class="step" data-f="0">
         <p class="chapter-tag">I · A Fresh Start in Kent</p>
         <p class="lede">The new era of Golden Flashes football starts at the top.</p>
-        <p>Mark Carney grew up in Northeast Ohio, graduated from Cleveland’s St. Edward High School and came to Kent State in 2023 as tight ends coach. In 2025 he was named head coach and took a team that went winless the year before to 5-7.</p>
+        <p>Mark Carney grew up in Northeast Ohio and came to Kent State in 2023 as tight ends coach. Named head coach in 2025, he took a team that went winless the year before to 5-7.</p>
         <p class="cap">Head coach Mark Carney at practice, Sept. 23, 2026. <em>Photo: Bob Christy</em></p>
       </div>
       <div class="step" data-f="1">
         <p class="big">“Getting to sit in places that he sat and represent his alma mater is pretty special.”</p>
-        <p>Carney grew up a Notre Dame fan and idolized Lou Holtz, a 1959 Kent State graduate who played for the Flashes.</p>
-        <p class="cap">Carney raises his cap before the Sept. 12 home opener against Wofford. <em>Photo: Derek Galperin</em></p>
+        <p>Carney grew up idolizing Notre Dame coach Lou Holtz, a 1959 Kent State graduate who played for the Flashes.</p>
+        <p class="cap">Carney, wearing a lei, raises his cap after the Sept. 12 win over Wofford. <em>Photo: Bob Christy</em></p>
       </div>
       <div class="step" data-f="2">
-        <p>Every morning, Carney has the whole team greet each other, show love and hug.</p>
+        <p>Every morning, Carney has the team greet each other, show love and hug.</p>
         <p class="big">“It’s bigger than football.”</p>
-        <p class="cap">[Caption: the morning greeting at practice.] <em>Photo: [credit]</em></p>
+        <p class="cap">Players huddle with their arms around each other at practice, Sept. 30. <em>Photo: Bob Christy</em></p>
       </div>
       <div class="step" data-f="3">
-        <p>He built the roster from home: Stark, Summit, Cuyahoga and Lake counties, and the counties around them.</p>
+        <p>He built the roster from home: Stark, Summit, Cuyahoga and Lake counties, and the ones around them.</p>
         <p class="big">“Kent is community. Ohio is community. Our football program is community.”</p>
-        <p class="cap">[Caption: families in the stands at Dix Stadium.] <em>Photo: [credit]</em></p>
+        <p class="cap">Fans wait out the rain at the Sept. 12 home opener. <em>Photo: Bob Christy</em></p>
       </div>
       <div class="step" data-f="4">
         <p>“Sometimes the scoreboard reflects that, and sometimes it does not,” Carney said. Either way, his players get back on the horse and go back to work.</p>
-        <p class="cap">[Caption: practice.] <em>Photo: [credit]</em></p>
+        <p class="cap">A player runs the stadium stairs during practice, Sept. 23. <em>Photo: Bob Christy</em></p>
       </div>
     </div>
   </section>
 
-  <!-- ============ VIDEO: OPENER FILM ============ -->
+  <!-- ============ GALLERY: SATURDAYS IN KENT ============ -->
+  <section class="chapter gallery-wrap">
+    <p class="chapter-tag center reveal">Saturdays in Kent</p>
+    <h2 class="reveal">Flash Nation has been taking notice.</h2>
+    <div class="gallery">
+      <figure class="reveal g-wide"><img src="assets/img/g1-band.jpg" width="1800" height="1200" loading="lazy" alt="Members of the Marching Golden Flashes stand in formation with the sun bursting over the stadium behind them.">
+        <figcaption>The Marching Golden Flashes at Homecoming, Oct. 3. <em>Bob Christy</em></figcaption></figure>
+      <figure class="reveal"><img src="assets/img/g2-poncho.jpg" width="1800" height="1200" loading="lazy" alt="A smiling fan in a clear plastic poncho over a KSU shirt pulls her hood up in the rain.">
+        <figcaption>A fan in the rain at the Sept. 12 opener. <em>Bob Christy</em></figcaption></figure>
+      <figure class="reveal"><img src="assets/img/g3-tunnel.jpg" width="1800" height="1200" loading="lazy" alt="Players run through smoke out of the inflatable tunnel onto the field, seen from inside the tunnel.">
+        <figcaption>Taking the field through the tunnel at Homecoming. <em>Bob Christy</em></figcaption></figure>
+      <figure class="reveal g-wide"><img src="assets/img/g4-locker.jpg" width="1800" height="1252" loading="lazy" alt="Players shout and celebrate in a tight crowd in the locker room, one with his dreadlocks flying.">
+        <figcaption>The locker room after the Sept. 12 win over Wofford. <em>Bob Christy</em></figcaption></figure>
+      <figure class="reveal g-half"><img src="assets/img/g5-osu.jpg" width="1800" height="1200" loading="lazy" alt="Two Kent State players in white and gold celebrate on the field at Ohio Stadium, one pointing at the camera.">
+        <figcaption>Celebrating at Ohio State, Sept. 19. <em>Bob Christy</em></figcaption></figure>
+      <figure class="reveal g-half"><img src="assets/img/g6-breath.jpg" width="1800" height="1094" loading="lazy" alt="Black-and-white image of a player's breath steaming in the cold night air.">
+        <figcaption>A cold November night against Miami, Nov. 17. <em>Bob Christy</em></figcaption></figure>
+      <figure class="reveal"><img src="assets/img/g7-flag.jpg" width="1800" height="1201" loading="lazy" alt="A flag line member waves a large Kent State Marching Golden Flashes flag on the field.">
+        <figcaption>The flag line at Homecoming. <em>Derek Galperin</em></figcaption></figure>
+      <figure class="reveal g-wide"><img src="assets/img/g8-student.jpg" width="1800" height="1200" loading="lazy" alt="A young fan in a light blue Kent State jersey yells with excitement in the crowded student section.">
+        <figcaption>In the stands against Akron, Oct. 24. <em>Bob Christy</em></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ VIDEO ============ -->
   <section class="chapter narrow">
-    <div class="video reveal" data-vimeo="1248117943" data-h="c56a7a1eaa"
-         data-title="A Fresh Start in Kent">
-      <img src="assets/img/v-fresh-start.jpg" alt="" width="1920" height="1080" loading="lazy">
+    <div class="video reveal" data-vimeo="1248117943" data-h="c56a7a1eaa" data-title="A Fresh Start in Kent">
+      <img src="assets/img/v-fresh-start.jpg" alt="" width="1600" height="1067" loading="lazy">
       <button type="button" aria-label="Play video: A Fresh Start in Kent">
         <span class="play" aria-hidden="true"></span><span class="vlabel">Watch · A Fresh Start in Kent</span>
       </button>
@@ -93,13 +116,13 @@
 
     <article class="coach reveal">
       <figure>
-        <img src="assets/img/coach-cribbs.jpg" alt="Special teams analyst Josh Cribbs talks with a current Kent State player on the sideline." width="1600" height="2000" loading="lazy">
-        <figcaption>Josh Cribbs talks with a player on the sideline during the Sept. 12 opener. <em>Photo: Derek Galperin</em></figcaption>
+        <img src="assets/img/coach-cribbs.jpg" alt="Josh Cribbs, in a Kent State hoodie and cap, sits on a stool at the edge of the empty stadium." width="1800" height="1201" loading="lazy" style="object-position:72% 50%">
+        <figcaption>Josh Cribbs at Dix Stadium, Sept. 30. <em>Derek Galperin</em></figcaption>
       </figure>
       <div class="coach-text">
         <p class="role">Josh Cribbs ’10 · Special Teams Analyst</p>
         <h3>Back where it started</h3>
-        <p>Cribbs came from Washington, D.C., broke multiple Kent State records, played 10 seasons in the NFL and had his college number retired. He came back after seeing the program’s culture up close last spring.</p>
+        <p>Cribbs came from Washington, D.C., broke multiple Kent State records, played 10 seasons in the NFL and had his college number retired. He came back after seeing the team’s culture up close last spring.</p>
         <blockquote>“I got married here. My life started here. You can make it, too. It starts here. It starts now.”</blockquote>
         <button class="vlink" type="button" data-vimeo="1248117418" data-h="f134ebe45d" data-title="Josh Cribbs">Watch Cribbs’ story</button>
       </div>
@@ -107,13 +130,13 @@
 
     <article class="coach flip reveal">
       <figure>
-        <img src="assets/img/coach-vance.jpg" alt="Wide receivers coach Isaac Vance on the sideline at the Homecoming game against Ohio." width="1600" height="2000" loading="lazy">
-        <figcaption>Isaac Vance on the sideline at Homecoming against Ohio, Oct. 3. <em>Photo: Derek Galperin</em></figcaption>
+        <img src="assets/img/coach-vance.jpg" alt="Isaac Vance, in a gold shirt, smiles as he walks onto the field ahead of Kent State players." width="1800" height="1200" loading="lazy" style="object-position:55% 50%">
+        <figcaption>Isaac Vance with the team at Homecoming against Ohio, Oct. 3. <em>Derek Galperin</em></figcaption>
       </figure>
       <div class="coach-text">
         <p class="role">Isaac Vance ’21, ’22 · Wide Receivers Coach</p>
         <h3>The Flashes family runs deep</h3>
-        <p>His father coached here and his brother played here. Vance was a captain on the 2022 team and played for Kent State’s first bowl win. He came back after coaching stops in Tennessee and North Carolina.</p>
+        <p>His father coached here and his brother played here. Vance captained the 2022 team and played for Kent State’s first bowl win. He came back after coaching stops in Tennessee and North Carolina.</p>
         <blockquote>“Flashes take care of Flashes, and people take care of each other.”</blockquote>
         <button class="vlink" type="button" data-vimeo="1248117417" data-h="f8845bfa3b" data-title="Isaac Vance">Watch Vance’s story</button>
       </div>
@@ -122,11 +145,12 @@
 
   <!-- ============ FULL-BLEED QUOTE ============ -->
   <section class="bleed" aria-label="Josh Cribbs on Coach Carney">
-    <img src="assets/img/quote-team.jpg" alt="[Alt text: describe the photo]" width="2400" height="1600" loading="lazy">
+    <img src="assets/img/quote-team.jpg" alt="Carney, wearing a lei, yells in celebration surrounded by players in the locker room." width="2400" height="1547" loading="lazy" style="object-position:60% 40%">
     <blockquote class="reveal">
-      <p>“Coach Carney does something I’ve never seen before … It’s just positive energy, camaraderie and brotherhood. It’s unmatched.”</p>
+      <p>“He has a period where he’ll make everybody greet each other in the morning, show love and hug … It’s unmatched.”</p>
       <cite>Josh Cribbs</cite>
     </blockquote>
+    <p class="bleed-cap">Carney celebrates with players after the Sept. 12 win over Wofford. <em>Bob Christy</em></p>
   </section>
 
   <!-- ============ H.A.B.I.T.S. ============ -->
@@ -134,50 +158,60 @@
     <p class="chapter-tag center reveal">III · Building H.A.B.I.T.S.</p>
     <h2 class="reveal">Culture is what you do, what you say and what you allow.</h2>
     <ol class="habit-grid">
-      <li class="reveal"><img src="assets/img/habit-h.jpg" alt="[Alt text]" width="1200" height="1500" loading="lazy"><b>H</b><span>Honest</span></li>
-      <li class="reveal"><img src="assets/img/habit-a.jpg" alt="[Alt text]" width="1200" height="1500" loading="lazy"><b>A</b><span>Accountable</span></li>
-      <li class="reveal"><img src="assets/img/habit-b.jpg" alt="[Alt text]" width="1200" height="1500" loading="lazy"><b>B</b><span>Believe in something bigger</span></li>
-      <li class="reveal"><img src="assets/img/habit-i.jpg" alt="[Alt text]" width="1200" height="1500" loading="lazy"><b>I</b><span>Improvement-driven</span></li>
-      <li class="reveal"><img src="assets/img/habit-t.jpg" alt="[Alt text]" width="1200" height="1500" loading="lazy"><b>T</b><span>Tenacious</span></li>
-      <li class="reveal"><img src="assets/img/habit-s.jpg" alt="[Alt text]" width="1200" height="1500" loading="lazy"><b>S</b><span>Selfless</span></li>
+      <li class="reveal"><img src="assets/img/habit-h.jpg" width="1600" height="1066" loading="lazy" alt="Close-up of Carney in a headset and cap, mid-sentence." style="object-position:70% 40%"><b>H</b><span>Honest</span><small>Bob Christy</small></li>
+      <li class="reveal"><img src="assets/img/habit-a.jpg" width="1600" height="1067" loading="lazy" alt="Carney points as he talks to players kneeling on the turf at practice."><b>A</b><span>Accountable</span><small>Bob Christy</small></li>
+      <li class="reveal"><img src="assets/img/habit-b.jpg" width="1600" height="1067" loading="lazy" alt="Players kneel in prayer on the field before the game at Ohio State."><b>B</b><span>Believe in something bigger</span><small>Bob Christy</small></li>
+      <li class="reveal"><img src="assets/img/habit-i.jpg" width="1600" height="1067" loading="lazy" alt="A player drives a blocking sled at practice in front of empty stands."><b>I</b><span>Improvement-driven</span><small>Bob Christy</small></li>
+      <li class="reveal"><img src="assets/img/habit-t.jpg" width="1600" height="1066" loading="lazy" alt="A Kent State player clutches the ball as an Akron defender wraps around him."><b>T</b><span>Tenacious</span><small>Bob Christy</small></li>
+      <li class="reveal"><img src="assets/img/habit-s.jpg" width="1600" height="1067" loading="lazy" alt="A player in uniform signs a program for a young fan leaning over the railing."><b>S</b><span>Selfless</span><small>Bob Christy</small></li>
     </ol>
   </section>
 
-  <!-- ============ TRADITION WALL ============ -->
+  <!-- ============ TRADITION WALL (text) ============ -->
   <section class="chapter wall">
-    <figure class="reveal">
-      <img src="assets/img/wall.jpg" alt="[Alt text: a former player signs the tradition wall in the team room]" width="2400" height="1600" loading="lazy">
-      <figcaption>[Caption: the tradition wall in the team room.] <em>Photo: [credit]</em></figcaption>
-    </figure>
+    <p class="stat reveal"><span class="count" data-to="6">0</span><small>alumni signatures, give or take, every home game</small></p>
     <div class="wall-text">
-      <p class="stat reveal"><span class="count" data-to="6">0</span><small>new alumni signatures, about, every home game</small></p>
-      <p class="reveal">Carney built a mural of former players in the team room. Anyone who helped build the program can come back, sign it and meet the team.</p>
+      <p class="reveal">Carney put up a tradition wall in the team room, a large mural of former players. Anyone who helped build the program can come back, sign it and meet the team.</p>
       <blockquote class="reveal">“If you helped build this brand, you are worthy to sign that wall.”</blockquote>
     </div>
   </section>
 
-  <!-- ============ THE WHEEL: SCRUBBED BURST ============
-       A motor-drive burst of the Wagon Wheel being raised, played by the
-       scroll. Frame files: assets/frames/wheel/{desktop,phone}/000.webp …
-       data-count = number of frames, data-fps = how many frames equal one
-       "second" for the beat timings (data-t0 / data-t1). -->
-  <section class="explainer" aria-label="The Wheel" data-count="48" data-fps="8">
-    <div class="exp-pin">
-      <canvas aria-hidden="true"></canvas>
-      <p class="chapter-tag exp-tag">IV · The Wheel</p>
-      <p class="exp-beat" data-t0="0" data-t1="2">Kent State calls Akron “the school down the road.”</p>
-      <p class="exp-beat" data-t0="2" data-t1="4">Akron took the Wagon Wheel in 2023 and kept it in 2024.</p>
-      <p class="exp-beat" data-t0="4" data-t1="6.01">Since Carney became head coach, Kent State hasn’t lost to Akron.</p>
-      <i class="exp-bar" aria-hidden="true"></i>
+  <!-- ============ SCROLLY 2: THE WHEEL ============ -->
+  <section class="scrolly wheel" aria-label="The Wheel">
+    <div class="stage" aria-hidden="true">
+      <img src="assets/img/w1-carry.jpg" alt="" width="2400" height="1601" loading="lazy" style="object-position:55% 45%">
+      <img src="assets/img/w2-raised.jpg" alt="" width="2400" height="1600" loading="lazy" style="object-position:55% 40%">
+      <img src="assets/img/w3-tunnel.jpg" alt="" width="2400" height="1601" loading="lazy" style="object-position:50% 35%">
+      <img src="assets/img/w4-fan.jpg" alt="" width="2400" height="1600" loading="lazy" style="object-position:45% 50%">
+      <p class="stage-count"><span data-n>01</span> / 04</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-f="0">
+        <p class="chapter-tag">IV · The Wheel</p>
+        <p class="lede">Kent State calls Akron “the school down the road.” The prize is the Wagon Wheel.</p>
+        <p class="cap">Players carry the Wagon Wheel across the field after beating Akron, Oct. 24. <em>Photo: Derek Galperin</em></p>
+      </div>
+      <div class="step" data-f="1">
+        <p>When Carney arrived in 2023, the wheel hung on Kent State’s wall. That fall the Flashes had a strong lead and didn’t finish.</p>
+        <p class="big">“I remember watching their team run into the end zone and grab that wheel.”</p>
+        <p class="cap">The wheel goes up after the final whistle, Oct. 24. <em>Photo: TJ Laryea</em></p>
+      </div>
+      <div class="step" data-f="2">
+        <p>Akron kept it in 2024. Carney’s first win without the interim tag came at Akron on Nov. 11, 2025, the Flashes’ first road win in three years.</p>
+        <p class="cap">The celebration moves into the tunnel, Oct. 24. <em>Photo: Derek Galperin</em></p>
+      </div>
+      <div class="step" data-f="3">
+        <p>This fall they won it again at home. With Carney as head coach, Kent State hasn’t lost to Akron.</p>
+        <p class="cap">Players and fans crowd around the wheel, Oct. 24. <em>Photo: Bob Christy</em></p>
+      </div>
     </div>
   </section>
-  <p class="sr-only">Photo sequence: [describe the burst, e.g., players carry the Wagon Wheel across the field after the Oct. 24, 2026, win over Akron]. Photo: [credit].</p>
 
   <section class="chapter narrow">
-    <p class="reveal big-quote">“In 2023, we didn’t get it. In 2024, we didn’t get it. Then last year, watching our guys return that favor was pretty special.”</p>
+    <p class="reveal big-quote">“Two things I would save if I were the commissioner of college football are rivalry games and conference championship games.”</p>
     <p class="reveal attrib">Mark Carney</p>
     <div class="video reveal" data-vimeo="1248117419" data-h="3ae1b01d56" data-title="The Wheel">
-      <img src="assets/img/v-wheel.jpg" alt="" width="1920" height="1080" loading="lazy">
+      <img src="assets/img/v-wheel.jpg" alt="" width="1600" height="1067" loading="lazy">
       <button type="button" aria-label="Play video: The Wheel. Warning: contains flashing lights.">
         <span class="play" aria-hidden="true"></span><span class="vlabel">Watch · The Wheel</span>
       </button>
@@ -187,17 +221,19 @@
 
   <!-- ============ CLOSER ============ -->
   <section class="closer">
-    <img src="assets/img/close.jpg" alt="[Alt text: closing image]" width="2400" height="1600" loading="lazy">
-    <div class="closer-text reveal">
-      <p>The fight song still closes every win, the way it did when Vance played. He taught it to this team in fall camp.</p>
-      <p class="big">The wheel is Kent State’s property. Carney doesn’t plan to give it back anytime soon.</p>
-    </div>
+    <img src="assets/img/close.jpg" alt="Carney, grinning in a cap and hoodie, points at the camera beside the Wagon Wheel as players gather around." width="2400" height="1600" loading="lazy" style="object-position:58% 30%">
+    <p class="bleed-cap">Carney with the Wagon Wheel, Oct. 24. <em>Bob Christy</em></p>
+  </section>
+  <section class="chapter narrow closer-text">
+    <p class="reveal">The fight song still closes every win, the way it did when Vance played. He taught it to this team in fall camp.</p>
+    <p class="reveal big">The wheel is Kent State’s property. Carney doesn’t plan to give it back anytime soon.</p>
   </section>
 
   <footer class="credits">
     <p><strong>Photos</strong> Derek Galperin, Bob Christy and TJ Laryea</p>
+    <p><strong>H.A.B.I.T.S. photos</strong> Bob Christy</p>
     <p><strong>Story &amp; video</strong> Ethan Lachinski</p>
-    <p><strong>Web</strong> [Name]</p>
+    <p><strong>Web</strong> TJ Laryea</p>
     <p>Adapted from <a href="https://www.kent.edu/magazine/issue/2026/11/football-team">“Culture, Community and a Wagon Wheel,”</a> <cite>Kent State Magazine</cite>, December 2026.</p>
     <p class="fine">Kent State University · University Communications and Marketing</p>
   </footer>

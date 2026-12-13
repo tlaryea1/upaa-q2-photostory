@@ -109,7 +109,7 @@ blockquote { margin: 1.4em 0; padding-left: 1em; border-left: 3px solid var(--go
 .coach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: center; margin-bottom: clamp(80px, 12vh, 140px); }
 .coach.flip figure { order: 2; }
 .coach figure { margin: 0; }
-.coach figure img { aspect-ratio: 4/5; object-fit: cover; width: 100%; border-radius: 4px; }
+.coach figure img { aspect-ratio: 3/2; object-fit: cover; width: 100%; border-radius: 4px; }
 figcaption { font-size: .82rem; color: var(--mute); margin-top: .7em; line-height: 1.45; }
 .role { font: 700 .95rem/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0; }
 .vlink { font: 700 .95rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase; background: none; color: var(--ink);
@@ -134,18 +134,26 @@ figcaption { font-size: .82rem; color: var(--mute); margin-top: .7em; line-heigh
 .habits { background: var(--paper); color: var(--paper-ink); max-width: none; }
 .habits .chapter-tag { color: #8a6500; }
 .habit-grid { list-style: none; padding: 0; margin: 0 auto; max-width: 1240px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 20px); }
-.habit-grid li { position: relative; overflow: hidden; border-radius: 4px; background: var(--navy); color: var(--ink); aspect-ratio: 4/5; }
+.habit-grid li { position: relative; overflow: hidden; border-radius: 4px; background: var(--navy); color: var(--ink); aspect-ratio: 4/3; }
 .habit-grid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
-.habit-grid li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,20,55,.9), transparent 55%); }
+.habit-grid li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,20,55,.92), transparent 60%); }
+.habit-grid small { position: absolute; z-index: 1; right: 10px; top: 8px; font-size: .7rem; color: rgba(255,255,255,.75); text-shadow: 0 1px 4px rgba(0,0,0,.8); }
 .habit-grid li:hover img { transform: scale(1.04); }
 .habit-grid b { position: absolute; z-index: 1; left: 18px; bottom: 44px; font: 800 clamp(3.5rem, 8vw, 6rem)/1 var(--display); color: var(--gold); }
 .habit-grid span { position: absolute; z-index: 1; left: 20px; right: 16px; bottom: 18px; font: 700 1rem/1.1 var(--display); letter-spacing: .14em; text-transform: uppercase; }
 .habit-grid li.reveal:nth-child(2) { transition-delay: .08s; } .habit-grid li.reveal:nth-child(3) { transition-delay: .16s; }
 .habit-grid li.reveal:nth-child(5) { transition-delay: .08s; } .habit-grid li.reveal:nth-child(6) { transition-delay: .16s; }
-@media (max-width: 760px) { .habit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .habit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .habit-grid li { aspect-ratio: 1; }
+  .habit-grid b { font-size: 2.6rem; left: 12px; bottom: 50px; }
+  .habit-grid span { left: 12px; right: 8px; bottom: 12px; font-size: .78rem; letter-spacing: .08em; }
+  .habit-grid small { display: none; }
+}
 
 /* tradition wall */
-.wall { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.wall { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 5vw, 72px); align-items: center; max-width: 1000px; }
+.wall-text p { font-size: 1.25rem; }
 .wall figure { margin: 0; }
 .stat { margin: 0 0 1rem; }
 .count { display: block; font: 800 clamp(5rem, 12vw, 9rem)/.85 var(--display); color: var(--gold); }
@@ -167,11 +175,11 @@ figcaption { font-size: .82rem; color: var(--mute); margin-top: .7em; line-heigh
 .attrib { text-align: center; font: 700 1rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 3.5rem; }
 
 /* closer */
-.closer { position: relative; min-height: 100svh; display: grid; align-items: end; }
+.closer { position: relative; height: 100vh; height: 100svh; min-height: 480px; }
 .closer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.closer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,20,55,.95) 10%, transparent 60%); }
-.closer-text { position: relative; z-index: 1; padding: 0 clamp(16px, 6vw, 96px) 12vh; max-width: 900px; }
-.closer-text .big { font-size: clamp(1.6rem, 3.4vw, 2.6rem); }
+.closer-text { text-align: center; padding-bottom: clamp(60px, 10vh, 120px); }
+.closer-text p { font-size: 1.25rem; max-width: 34em; margin: 0 auto 1.2em; }
+.closer-text .big { font-size: clamp(1.7rem, 3.6vw, 2.8rem); line-height: 1.2; max-width: 20em; }
 
 .credits { padding: 80px clamp(16px, 6vw, 96px) 100px; font-size: .95rem; color: var(--mute); border-top: 3px solid var(--gold); }
 .credits strong { font: 700 .9rem/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-right: .6em; }
@@ -188,3 +196,19 @@ figcaption { font-size: .82rem; color: var(--mute); margin-top: .7em; line-heigh
   .hint::after { animation: none; }
   .stage img { transition: none; }
 }
+
+/* ---------- Photo captions on full-bleed images ---------- */
+.hero-cap, .bleed-cap { position: absolute; z-index: 2; right: 16px; bottom: 14px; margin: 0; max-width: 60%; text-align: right;
+  font-size: .75rem; line-height: 1.4; color: rgba(255,255,255,.75); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+.hero-cap em, .bleed-cap em { font-style: normal; color: var(--gold); }
+@media (max-width: 760px) { .hero-cap { display: none; } }
+.closer .cap { border-color: rgba(255,255,255,.25); }
+
+/* ---------- Gallery ---------- */
+.gallery-wrap { max-width: 1400px; }
+.gallery { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); align-items: start; }
+.gallery figure { margin: 0; grid-column: span 5; }
+.gallery .g-wide { grid-column: span 7; }
+.gallery .g-half { grid-column: span 6; }
+.gallery img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 3px; }
+@media (max-width: 760px) { .gallery figure, .gallery .g-wide, .gallery .g-half { grid-column: 1 / -1; } }

@@ -16,58 +16,63 @@ Don't double-click index.html. The Wheel frames load with JavaScript and need th
 3. The site goes live at `https://<user>.github.io/flashes-photo-essay/` within about 10 minutes. Check it in a private window.
 
 ## How the page is built
-| Section | Effect | Where |
+| Section | Effect |
+|---|---|
+| Opener | Full-bleed Wagon Wheel photo with the title |
+| I. A Fresh Start | **Pinned photo stage.** Five photos crossfade as the text scrolls past (`.scrolly`, `data-f` = photo index) |
+| Saturdays in Kent | Eight-photo gallery that fades in |
+| Video | Vimeo loads in a pop-up only when someone presses play |
+| II. The Ones Who Came Home | Cribbs and Vance, each with a photo, quote and video |
+| Full-bleed quote | Cribbs on Carney's morning greeting |
+| III. H.A.B.I.T.S. | Six photo tiles, one per value |
+| Tradition wall | Animated count with text |
+| IV. The Wheel | **Second pinned photo stage**, four photos from Oct. 24 |
+| Closer + credits | |
+
+Every effect respects reduced-motion settings. The scroll-scrubbed frame player from Rami's guide (`.explainer` in `js/story.js`) is still in the code but unused. Add a `section.explainer` with frames in `assets/frames/wheel/` if a motor-drive burst turns up.
+
+## Photos used
+All exported from the originals at 2400 px (1600–1800 px for gallery, coach and tile slots), under 520 KB each, about 10 MB total.
+Credits come from the files' metadata. **\*** = no name in the metadata. These match Bob Christy's second camera body (same model and dimensions as his tagged BC files). Confirm before submitting.
+
+| File | Source | Credit |
 |---|---|---|
-| Opener | Full-bleed photo with the title | `header.hero` |
-| I. A Fresh Start | **Pinned photo stage.** Five photos crossfade as the text scrolls past. Each `.step` has `data-f`, the index of the photo it shows. | `section.scrolly` |
-| Video | Vimeo loads only when someone presses play (pop-up player) | `.video`, `.vlink` |
-| II. The Ones Who Came Home | Cribbs and Vance portraits with quotes | `section.coaches` |
-| Full-bleed quote | Cribbs on Carney | `section.bleed` |
-| III. H.A.B.I.T.S. | Six photo tiles, one per value | `section.habits` |
-| Tradition wall | Photo plus an animated count | `section.wall` |
-| IV. The Wheel | **Burst sequence scrubbed by the scroll** (Rami's pattern B), with three beats of text | `section.explainer` |
-| Closer + credits | | `section.closer`, `footer` |
+| hero.jpg | 20261024_TJL_Kent_vs_Akron-39 | TJ Laryea |
+| s1-carney-practice.jpg | 20260923_BC_football practice_214 | Bob Christy |
+| s2-carney-wofford.jpg | 20260912_Football-1799 | Bob Christy\* |
+| s3-huddle.jpg | 20260930_BC_Football practice_182 | Bob Christy |
+| s4-umbrellas.jpg | 20260912_Football-297 | Bob Christy |
+| s5-stairs.jpg | 20260923_BC_football practice_208 | Bob Christy |
+| g1-band.jpg | 20261003_BC_Homecoming game_207 | Bob Christy\* |
+| g2-poncho.jpg | 20260912_Football-283 | Bob Christy |
+| g3-tunnel.jpg | 20261003_BC_Homecoming game_109 | Bob Christy\* |
+| g4-locker.jpg | 20260912_Football-1940 | Bob Christy\* |
+| g5-osu.jpg | 20260919_BC_football vs osu_923 | Bob Christy |
+| g6-breath.jpg | 20261117_BC_football vs miami_1304-Edit | Bob Christy |
+| g7-flag.jpg | 20261003_DG_Homecoming Football vs Ohio011 | Derek Galperin |
+| g8-student.jpg | 20261024_BC_Football Vs Akron_1331 | Bob Christy\* |
+| coach-cribbs.jpg | 20260930_DG_Josh Cribbs Interview004 | Derek Galperin |
+| coach-vance.jpg | 20261003_DG_Homecoming Football vs Ohio080 | Derek Galperin |
+| quote-team.jpg | 20260912_Football-1868 | Bob Christy\* |
+| habit-h.jpg | 20260912_Football-904 | Bob Christy |
+| habit-a.jpg | 20260923_BC_football practice_033 | Bob Christy\* |
+| habit-b.jpg | 20260919_BC_football vs osu_1362 | Bob Christy\* |
+| habit-i.jpg | 20260923_BC_football practice_124 | Bob Christy\* |
+| habit-t.jpg | 20261024_BC_Football Vs Akron_326-Edit | Bob Christy |
+| habit-s.jpg | 20261024_BC_Football Vs Akron_2709 | Bob Christy\* |
+| w1-carry.jpg | 20261024_DG_Football vs Akron-49 | Derek Galperin |
+| w2-raised.jpg | 20261024_TJL_Kent_vs_Akron-38 | TJ Laryea |
+| w3-tunnel.jpg | 20261024_DG_Football vs Akron-59 | Derek Galperin |
+| w4-fan.jpg | 20261024_BC_Football Vs Akron_2199 | Bob Christy\* |
+| close.jpg | 20261024_BC_Football Vs Akron_2533 | Bob Christy\* |
+| v-fresh-start.jpg (poster) | 20260912_Football-1576 | Bob Christy\* |
+| v-wheel.jpg (poster) | 20261024_BC_Football Vs Akron_986 | Bob Christy |
 
-Every effect respects reduced-motion settings: photos and frames jump to the nearest beat instead of animating.
-
-## Photo slots: replace the placeholders with PhotoShelter exports
-Export as sRGB JPEG, 2400 px on the long edge (1600 px for portrait slots), about 300–500 KB each. Keep the filenames.
-
-| File | Slot | Suggested source |
-|---|---|---|
-| `assets/img/hero.jpg` | Opener, 3:2 | Wagon Wheel raised, Oct. 24 vs Akron |
-| `s1-carney-practice.jpg` | Beat 1 | BC `20260923_BC_football practice_214` |
-| `s2-carney-wofford.jpg` | Beat 2 | Carney raising his cap, Sept. 12 vs Wofford |
-| `s3-morning-greeting.jpg` | Beat 3 | Players greeting or hugging at practice |
-| `s4-family-stands.jpg` | Beat 4 | Families in the stands |
-| `s5-back-to-work.jpg` | Beat 5 | Practice grind |
-| `coach-cribbs.jpg` | 4:5 portrait | `20260912_Football-1836` (Cribbs with a player) |
-| `coach-vance.jpg` | 4:5 portrait | `20261003_DG_Homecoming…080` |
-| `quote-team.jpg` | Full bleed | `20260912_Football-1868` (Carney celebrating) |
-| `habit-h/a/b/i/t/s.jpg` | 4:5, ×6 | One photo per value |
-| `wall.jpg` | 3:2 | Alum signing the tradition wall |
-| `close.jpg` | Full bleed | Fight song / locker room / final moment |
-| `v-fresh-start.jpg`, `v-wheel.jpg` | 16:9 posters | Frame grabs from Ethan's videos |
-
-Then update the alt text and `[Caption …] Photo: [credit]` placeholders in `index.html`.
-
-## The Wheel burst (pattern B)
-Use a continuous motor-drive burst (for example the Wheel being raised and carried off) of about 30–60 frames.
-1. Export the burst from Lightroom as JPEGs in order.
-2. Make the two frame sets with ffmpeg (from the folder of exports):
-```
-ffmpeg -framerate 8 -pattern_type glob -i '*.jpg' -vf "scale=1600:900:force_original_aspect_ratio=increase,crop=1600:900" -c:v libwebp -quality 70 -start_number 0 assets/frames/wheel/desktop/%03d.webp
-ffmpeg -framerate 8 -pattern_type glob -i '*.jpg' -vf "scale=960:1200:force_original_aspect_ratio=increase,crop=960:1200" -c:v libwebp -quality 70 -start_number 0 assets/frames/wheel/phone/%03d.webp
-```
-3. Set `data-count` on `section.explainer` to the number of frames. The beat timings (`data-t0`/`data-t1`) are in seconds at `data-fps`.
-   With 48 frames at 8 fps that is 0–6 s, split into three 2-second beats.
-4. Fill in the `sr-only` description under the section so screen readers get what the burst shows.
-
-If there's no usable burst, swap the section for a second `.scrolly` with 3–4 stills.
+Not used: the AM and MR Homecoming frames, which have no photographer named anywhere.
 
 ## Before submitting
-- [ ] Every placeholder replaced; no `[Caption]` or `[Alt text]` left (`grep -n "\[" index.html`)
-- [ ] Credits confirmed with Derek and Bob
+- [ ] Captions checked for names and dates (especially which coach is in which frame)
+- [ ] Credits confirmed with Derek and Bob, especially the \* files
 - [ ] Vimeo embeds play from the github.io domain (they may be restricted to kent.edu)
 - [ ] Tested on a real iPhone in Safari, at 1440×900 and 1280×720, and with reduced motion on
 - [ ] Final check of the live site in a private window

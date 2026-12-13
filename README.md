@@ -54,7 +54,7 @@ Credits come from the files' metadata. **\*** = no name in the metadata. These m
 | coach-cribbs.jpg | 20260930_DG_Josh Cribbs Interview004 | Derek Galperin |
 | coach-vance.jpg | 20261003_DG_Homecoming Football vs Ohio080 | Derek Galperin |
 | quote-team.jpg | 20260912_Football-1868 | Bob Christy\* |
-| habit-h.jpg | 20260912_Football-904 | Bob Christy |
+| habit-h.jpg | 20260912_DG_Football vs Wofford019 | Derek Galperin |
 | habit-a.jpg | 20260923_BC_football practice_033 | Bob Christy\* |
 | habit-b.jpg | 20260919_BC_football vs osu_1362 | Bob Christy\* |
 | habit-i.jpg | 20260923_BC_football practice_124 | Bob Christy\* |

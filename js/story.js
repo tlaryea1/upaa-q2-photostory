@@ -125,12 +125,41 @@
     };
   });
 
+  /* ---------- III. H.A.B.I.T.S.: six tiles enter one after another,
+     then a gold light sweeps across all six frames ---------- */
+  const hs = document.querySelector('.hs');
+  const hsTiles = hs ? [...hs.querySelectorAll('.hs-tiles li')] : [];
+  const hsBar = hs && hs.querySelector('.hs-bar');
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  function habits() {
+    if (!hs || reduce) return;
+    const r = hs.getBoundingClientRect();
+    if (r.top > innerHeight * 1.5 || r.bottom < -innerHeight) return;
+    const lead = innerHeight * 0.55;                        // start entering a little before the pin
+    const p = clamp((lead - r.top) / (r.height - innerHeight + lead), 0, 1);
+    const cols = innerWidth <= 760 ? 3 : 6;
+    const sweep = clamp((p - 0.66) / 0.26, 0, 1);
+    const G = -1.6 + sweep * (cols + 2.2);
+    hsTiles.forEach((li, k) => {
+      const e = ease(clamp((p - k * 0.075) / 0.26, 0, 1));
+      const l = ease(clamp((p - k * 0.075 - 0.13) / 0.2, 0, 1));
+      const g = G - (k % cols) * 1.07;
+      li.style.setProperty('--e', e.toFixed(4));
+      li.style.setProperty('--l', l.toFixed(4));
+      li.style.setProperty('--g', g.toFixed(3));
+      li.style.setProperty('--pan', ((p - 0.5) * (k % 2 ? 9 : -9)).toFixed(2));
+      li.classList.toggle('lit', g > 0.55);
+    });
+    if (hsBar) hsBar.style.setProperty('--b', sweep.toFixed(4));
+  }
+
   /* ---------- One scroll loop for everything ---------- */
   let ticking = false;
   function update() {
     ticking = false;
     scrollies.forEach(f => f());
     scrubs.forEach(f => f());
+    habits();
     const max = document.documentElement.scrollHeight - innerHeight;
     if (prog) prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   }

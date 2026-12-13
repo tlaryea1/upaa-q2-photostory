@@ -36,6 +36,21 @@
     <p class="hint" aria-hidden="true">Scroll</p>
   </header>
 
+  <!-- ============ I: OPENER ============ -->
+  <section class="opener op-paper" aria-labelledby="i-title">
+    <div class="ticker" aria-hidden="true"><div>
+      <span>A fresh start</span><i>★</i><span>Bigger than football</span><i>★</i><span>Kent is community</span><i>★</i><span>A fresh start</span><i>★</i><span>Bigger than football</span><i>★</i><span>Kent is community</span><i>★</i>
+    </div></div>
+    <header class="ii-head assemble">
+      <span class="numeral" data-a="slam" aria-hidden="true">I</span>
+      <div>
+        <p class="chapter-tag" data-a="rise" style="--d:.2s">A Fresh Start in Kent</p>
+        <h2 id="i-title" class="split">The new era starts at the top.</h2>
+        <p class="op-dek" data-a="rise" style="--d:.9s">A Northeast Ohio kid, a winless team and a coach who starts every morning with a hug.</p>
+      </div>
+    </header>
+  </section>
+
   <!-- ============ SCROLLY 1: A FRESH START ============
        Each .step's data-f = index of the photo the stage shows. -->
   <section class="scrolly" aria-label="A fresh start in Kent">
@@ -49,9 +64,8 @@
     </div>
     <div class="steps">
       <div class="step assemble" data-f="0">
-        <p class="chapter-tag" data-a="rise">I · A Fresh Start in Kent</p>
-        <p class="lede split">The new era of Golden Flashes football starts at the top.</p>
-        <p data-a="rise" style="--d:.45s">Mark Carney grew up in Northeast Ohio and came to Kent State in 2023 as tight ends coach. Named head coach in 2025, he took a team that went winless the year before to 5-7.</p>
+        <p class="lede split">Mark Carney grew up in Northeast Ohio and came to Kent State in 2023 as tight ends coach.</p>
+        <p data-a="rise" style="--d:.45s">Named head coach in 2025, he took a team that went winless the year before to 5-7.</p>
         <p class="cap" data-a="drop" style="--d:.7s"><span>Whistle ready.</span> Carney runs practice, Sept. 23. <em>Photo: Bob Christy</em></p>
       </div>
       <div class="step assemble" data-f="1">
@@ -174,20 +188,29 @@
     <p class="bleed-cap">Lei’d up and loud: Carney and the locker room after Wofford. <em>Bob Christy</em></p>
   </section>
 
-  <!-- ============ H.A.B.I.T.S. ============ -->
-  <section class="chapter habits">
-    <header class="sec-head assemble">
-      <p class="chapter-tag center" data-a="rise">III · Building H.A.B.I.T.S.</p>
-      <h2 class="split">Culture is what you do, what you say and what you allow.</h2>
+  <!-- ============ III: H.A.B.I.T.S. (scroll-driven, six vertical tiles) ============
+       .hs is tall; .hs-pin sticks. js sets --e (enter) and --g (sweep) per tile. -->
+  <section class="opener op-paper habits-op" aria-labelledby="iii-title">
+    <header class="ii-head assemble">
+      <span class="numeral" data-a="slam" aria-hidden="true">III</span>
+      <div>
+        <p class="chapter-tag" data-a="rise" style="--d:.2s">Building H.A.B.I.T.S.</p>
+        <h2 id="iii-title" class="split">Culture is what you do, what you say and what you allow.</h2>
+      </div>
     </header>
-    <ol class="habit-grid">
-      <li class="assemble"><div class="pic" data-a="wipe-up"><img src="assets/img/habit-h.jpg" width="1600" height="1066" loading="lazy" alt="Close-up of Carney in a headset and cap, mid-sentence." style="object-position:70% 40%"></div><b data-a="slam" style="--d:.35s">H</b><span data-a="rise" style="--d:.5s">Honest</span><small>Bob Christy</small></li>
-      <li class="assemble" style="--o:.1s"><div class="pic" data-a="wipe-up"><img src="assets/img/habit-a.jpg" width="1600" height="1067" loading="lazy" alt="Carney points as he talks to players kneeling on the turf at practice."></div><b data-a="slam" style="--d:.35s">A</b><span data-a="rise" style="--d:.5s">Accountable</span><small>Bob Christy</small></li>
-      <li class="assemble" style="--o:.2s"><div class="pic" data-a="wipe-up"><img src="assets/img/habit-b.jpg" width="1600" height="1067" loading="lazy" alt="Players kneel in prayer on the field before the game at Ohio State."></div><b data-a="slam" style="--d:.35s">B</b><span data-a="rise" style="--d:.5s">Believe in something bigger</span><small>Bob Christy</small></li>
-      <li class="assemble"><div class="pic" data-a="wipe-up"><img src="assets/img/habit-i.jpg" width="1600" height="1067" loading="lazy" alt="A player drives a blocking sled at practice in front of empty stands."></div><b data-a="slam" style="--d:.35s">I</b><span data-a="rise" style="--d:.5s">Improvement-driven</span><small>Bob Christy</small></li>
-      <li class="assemble" style="--o:.1s"><div class="pic" data-a="wipe-up"><img src="assets/img/habit-t.jpg" width="1600" height="1066" loading="lazy" alt="A Kent State player clutches the ball as an Akron defender wraps around him."></div><b data-a="slam" style="--d:.35s">T</b><span data-a="rise" style="--d:.5s">Tenacious</span><small>Bob Christy</small></li>
-      <li class="assemble" style="--o:.2s"><div class="pic" data-a="wipe-up"><img src="assets/img/habit-s.jpg" width="1600" height="1067" loading="lazy" alt="A player in uniform signs a program for a young fan leaning over the railing."></div><b data-a="slam" style="--d:.35s">S</b><span data-a="rise" style="--d:.5s">Selfless</span><small>Bob Christy</small></li>
-    </ol>
+  </section>
+  <section class="hs" aria-label="The six H.A.B.I.T.S.">
+    <div class="hs-pin">
+      <ol class="hs-tiles">
+        <li style="--k:0"><div class="hs-img"><img src="assets/img/habit-h.jpg" width="1600" height="1067" loading="lazy" alt="Carney, in a white Kent State Football cap and gray hoodie, looks out across the field." style="object-position:46% 40%"></div><b aria-hidden="true">H</b><span>Honest</span></li>
+        <li style="--k:1"><div class="hs-img"><img src="assets/img/habit-a.jpg" width="1600" height="1067" loading="lazy" alt="Carney points as he talks to players kneeling on the turf at practice." style="object-position:80% 50%"></div><b aria-hidden="true">A</b><span>Accountable</span></li>
+        <li style="--k:2"><div class="hs-img"><img src="assets/img/habit-b.jpg" width="1600" height="1067" loading="lazy" alt="Players kneel in prayer on the field before the game at Ohio State." style="object-position:73% 50%"></div><b aria-hidden="true">B</b><span>Believe in something bigger</span></li>
+        <li style="--k:3"><div class="hs-img"><img src="assets/img/habit-i.jpg" width="1600" height="1067" loading="lazy" alt="A player drives a blocking sled at practice in front of empty stands." style="object-position:52% 50%"></div><b aria-hidden="true">I</b><span>Improvement-driven</span></li>
+        <li style="--k:4"><div class="hs-img"><img src="assets/img/habit-t.jpg" width="1600" height="1067" loading="lazy" alt="A Kent State player clutches the ball as an Akron defender wraps around him." style="object-position:38% 50%"></div><b aria-hidden="true">T</b><span>Tenacious</span></li>
+        <li style="--k:5"><div class="hs-img"><img src="assets/img/habit-s.jpg" width="1600" height="1067" loading="lazy" alt="A player in uniform signs a program for a young fan leaning over the railing." style="object-position:50% 50%"></div><b aria-hidden="true">S</b><span>Selfless</span></li>
+      </ol>
+      <div class="hs-foot"><i class="hs-bar"></i><p>Six letters. One standard. <em>Photos: Derek Galperin, Bob Christy</em></p></div>
+    </div>
   </section>
 
   <!-- ============ TRADITION WALL (text) ============ -->
@@ -197,6 +220,20 @@
       <p data-a="rise" style="--d:.3s">Carney put up a tradition wall in the team room, a large mural of former players. Anyone who helped build the program can come back, sign it and meet the team.</p>
       <blockquote data-a="rise" style="--d:.5s">“If you helped build this brand, you are worthy to sign that wall.”</blockquote>
     </div>
+  </section>
+
+  <!-- ============ IV: OPENER ============ -->
+  <section class="opener op-gold" aria-labelledby="iv-title">
+    <div class="ticker" aria-hidden="true"><div>
+      <span>The school down the road</span><i>★</i><span>Finders keepers</span><i>★</i><span>Kent State property</span><i>★</i><span>The school down the road</span><i>★</i><span>Finders keepers</span><i>★</i><span>Kent State property</span><i>★</i>
+    </div></div>
+    <header class="ii-head assemble">
+      <span class="numeral" data-a="slam" aria-hidden="true">IV</span>
+      <div>
+        <p class="chapter-tag" data-a="rise" style="--d:.2s">The Wheel</p>
+        <h2 id="iv-title" class="split">One rivalry. One very large trophy.</h2>
+      </div>
+    </header>
   </section>
 
   <!-- ============ SCROLLY 2: THE WHEEL ============ -->
@@ -210,7 +247,6 @@
     </div>
     <div class="steps">
       <div class="step assemble" data-f="0">
-        <p class="chapter-tag" data-a="rise">IV · The Wheel</p>
         <p class="lede split">Kent State calls Akron “the school down the road.” The prize is the Wagon Wheel.</p>
         <p class="cap" data-a="drop" style="--d:.8s"><span>Finders keepers.</span> Hauling the Wheel off the field after beating Akron, Oct. 24. <em>Photo: Derek Galperin</em></p>
       </div>
@@ -256,7 +292,7 @@
 
   <footer class="credits">
     <p><strong>Photos</strong> Derek Galperin, Bob Christy and TJ Laryea</p>
-    <p><strong>H.A.B.I.T.S. photos</strong> Bob Christy</p>
+    <p><strong>H.A.B.I.T.S. photos</strong> Derek Galperin (H), Bob Christy</p>
     <p><strong>Story &amp; video</strong> Ethan Lachinski</p>
     <p><strong>Web</strong> TJ Laryea</p>
     <p>Adapted from <a href="https://www.kent.edu/magazine/issue/2026/11/football-team">“Culture, Community and a Wagon Wheel,”</a> <cite>Kent State Magazine</cite>, December 2026.</p>

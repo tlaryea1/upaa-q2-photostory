@@ -213,6 +213,68 @@
     blocks.filter(b => !b.classList.contains('in-now')).forEach(b => io.observe(b));
   }
 
+  /* ---------- Tickers: repeat the phrase set until it fills any screen ---------- */
+  const tickers = [...document.querySelectorAll('.ticker > div')];
+  tickers.forEach(d => { const k = [...d.children]; d._unit = k.slice(0, k.length / 2).map(x => x.outerHTML).join(''); });
+  function fillTickers() {
+    tickers.forEach(d => {
+      d.innerHTML = d._unit;
+      const uw = d.getBoundingClientRect().width || 400;
+      const n = Math.max(1, Math.ceil((innerWidth * 1.15) / uw));
+      const half = d._unit.repeat(n);
+      d.innerHTML = half + half;                       // two identical halves: -50% loops seamlessly
+      d.style.animationDuration = Math.round((uw * n) / 55) + 's';   // ~55 px per second on any width
+    });
+  }
+  fillTickers();
+  if (document.fonts) document.fonts.ready.then(fillTickers);
+  let tickerT; let lastW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(tickerT); tickerT = setTimeout(fillTickers, 200); });
+
+  /* ---------- Full roll: filters, rise-in, viewer ---------- */
+  const fg = document.querySelector('.full-gallery');
+  if (fg) {
+    const lis = [...fg.querySelectorAll('.fg-grid li')];
+    const chips = [...fg.querySelectorAll('.fg-filters button')];
+    const rise = 'IntersectionObserver' in window && !reduce
+      ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' })
+      : null;
+    lis.forEach(li => rise ? rise.observe(li) : li.classList.add('in'));
+    chips.forEach(c => c.addEventListener('click', () => {
+      const f = c.dataset.f;
+      chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+      lis.forEach(li => { li.hidden = !(f === 'all' || li.dataset.g === f); if (!li.hidden && rise) { li.classList.remove('in'); rise.observe(li); } });
+    }));
+
+    const lb = document.querySelector('.lb'), lbImg = lb.querySelector('img');
+    const lbCap = lb.querySelector('.lb-cap'), lbWho = lb.querySelector('.lb-who'), lbN = lb.querySelector('.lb-n');
+    let list = [], at = 0, from = null;
+    const show = i => {
+      at = (i + list.length) % list.length;
+      const b = list[at];
+      lbImg.classList.add('loading');
+      lbImg.onload = () => lbImg.classList.remove('loading');
+      lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img').alt;
+      lbCap.textContent = b.dataset.cap; lbWho.textContent = 'Photo: ' + b.dataset.who;
+      lbN.textContent = `${at + 1} / ${list.length}`;
+      [1, -1].forEach(d => { const n = list[(at + d + list.length) % list.length]; if (n) new Image().src = n.dataset.full; });
+    };
+    fg.addEventListener('click', e => {
+      const b = e.target.closest('.fg-item'); if (!b) return;
+      list = lis.filter(li => !li.hidden).map(li => li.querySelector('.fg-item'));
+      from = b; show(list.indexOf(b)); lb.showModal();
+    });
+    lb.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
+    lb.querySelector('.lb-next').addEventListener('click', () => show(at + 1));
+    lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+    lb.addEventListener('close', () => { lbImg.removeAttribute('src'); from && from.focus(); });
+    let sx = null;
+    lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 45) show(at + (dx < 0 ? 1 : -1)); sx = null; });
+  }
+
   /* ---------- Vimeo: nothing loads until someone presses play ---------- */
   const dlg = document.querySelector('.vmodal');
   const frame = dlg.querySelector('.vframe');

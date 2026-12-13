@@ -70,6 +70,11 @@ Credits come from the files' metadata. **\*** = no name in the metadata. These m
 
 Not used: the AM and MR Homecoming frames, which have no photographer named anywhere.
 
+## The Full Roll (gallery at the end)
+`assets/gallery/thumb/` (900 px, for the grid) and `assets/gallery/full/` (2000 px, for the viewer) hold all 79 credited photos from the shoot folder, in shooting order. Filters are by game. Click or tap opens the viewer (arrow keys, swipe, Esc).
+The 4 AM/MR Homecoming frames are left out until their photographers are confirmed. The alt text in the gallery is generic (game, date, photographer). Write real descriptions for the frames you care about most.
+To add a photo: export a 900 px and a 2000 px version with the next number (080.jpg), then copy one `<li>` in the `.fg-grid` list and change the numbers, size, caption and `data-g` filter.
+
 ## Before submitting
 - [ ] Captions checked for names and dates (especially which coach is in which frame)
 - [ ] Credits confirmed with Derek and Bob, especially the \* files

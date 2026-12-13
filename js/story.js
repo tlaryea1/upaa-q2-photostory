@@ -138,27 +138,50 @@
   addEventListener('resize', update);
   update();
 
-  /* ---------- C. Reveal on arrival + counters ---------- */
+  /* ---------- C. Assemble on arrival + counters ---------- */
+  document.documentElement.classList.add('js');
+
+  // Split .split text into word spans so headlines and quotes build word by word.
+  if (!reduce) document.querySelectorAll('.split').forEach(el => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement('span');
+          w.className = 'w'; w.style.setProperty('--i', i++); w.textContent = part;
+          frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    walk(el);
+  });
+
   const countUp = el => {
     const to = +el.dataset.to;
     if (reduce) { el.textContent = to; return; }
-    const t0 = performance.now(), dur = 1200;
+    const t0 = performance.now(), dur = 1400;
     (function step(now) {
       const p = clamp((now - t0) / dur, 0, 1);
       el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(step);
     })(t0);
   };
-  if ('IntersectionObserver' in window) {
+  const arrive = el => { el.classList.add('in'); el.querySelectorAll('.count').forEach(countUp); };
+  const blocks = [...document.querySelectorAll('.assemble')];
+  if (reduce || !('IntersectionObserver' in window)) {
+    blocks.forEach(arrive);
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      document.querySelectorAll('.in-now').forEach(arrive)));
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      e.target.querySelectorAll('.count').forEach(countUp);
-      io.unobserve(e.target);
-    }), { threshold: 0.2 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-  } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      arrive(e.target); io.unobserve(e.target);
+    }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    blocks.filter(b => !b.classList.contains('in-now')).forEach(b => io.observe(b));
   }
 
   /* ---------- Vimeo: nothing loads until someone presses play ---------- */

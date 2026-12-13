@@ -50,7 +50,7 @@ blockquote { margin: 1.4em 0; padding-left: 1em; border-left: 3px solid var(--go
 .hero-text { position: relative; z-index: 1; padding: 0 clamp(16px, 6vw, 96px) clamp(64px, 12vh, 120px); max-width: 1100px; }
 .kicker { font: 700 1rem/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin: 0 0 1rem; }
 .hero h1 { font: 800 clamp(3rem, 9vw, 7.5rem)/.9 var(--display); text-transform: uppercase; margin: 0 0 1.2rem; letter-spacing: -.005em; }
-.hero h1 span { display: block; font-weight: 500; font-size: .45em; letter-spacing: .1em; color: var(--gold); margin: .15em 0; }
+.hero h1 .amp { display: block; font-weight: 500; font-size: .45em; letter-spacing: .1em; color: var(--gold); margin: .15em 0; }
 .dek { font-size: clamp(1.1rem, 2vw, 1.4rem); max-width: 36em; margin: 0 0 1.2rem; }
 .byline { font-size: .9rem; color: var(--mute); margin: 0; }
 .hint { position: absolute; z-index: 1; bottom: 18px; left: 50%; transform: translateX(-50%); margin: 0;
@@ -212,3 +212,108 @@ figcaption { font-size: .82rem; color: var(--mute); margin-top: .7em; line-heigh
 .gallery .g-half { grid-column: span 6; }
 .gallery img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 3px; }
 @media (max-width: 760px) { .gallery figure, .gallery .g-wide, .gallery .g-half { grid-column: 1 / -1; } }
+
+/* =====================================================================
+   v3: playful sticker captions, section II character, assembling cards
+   ===================================================================== */
+
+/* ---------- Sticker captions ---------- */
+.cap, figcaption.cap {
+  display: inline-block; max-width: 26em; margin: 1.4em 0 0; padding: .6em .9em .65em;
+  font: 600 1.05rem/1.35 var(--display); letter-spacing: .02em; color: var(--navy);
+  background: var(--gold); border: 0; border-radius: 2px;
+  transform: rotate(-1.5deg); box-shadow: 0 8px 22px rgba(0,0,0,.28);
+}
+.cap.tilt-r { transform: rotate(1.4deg); }
+.cap span { display: block; font: 400 1.55rem/1.1 "Permanent Marker", var(--display); margin-bottom: .2em; letter-spacing: 0; }
+.cap em, figcaption.cap em { display: block; margin-top: .35em; font-style: normal; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(0,26,69,.72); opacity: 1; }
+.gallery .cap { position: relative; z-index: 2; margin: -1.8rem 0 0 1rem; }
+.gallery .cap.tilt-r { margin-left: auto; margin-right: 1rem; display: table; }
+.hero-cap, .bleed-cap { font: 600 1rem/1.35 var(--display); letter-spacing: .03em; color: #fff; }
+@media (max-width: 900px) { .cap span { font-size: 1.3rem; } .cap, figcaption.cap { font-size: .95rem; } }
+
+/* ---------- Section II: gold, ticker, trading cards ---------- */
+.homecoming { background: var(--gold); color: var(--navy); position: relative; overflow: clip; }
+.ticker { background: var(--navy); color: var(--gold); overflow: hidden; white-space: nowrap; padding: .85em 0;
+  font: 800 clamp(1.1rem, 2vw, 1.5rem)/1 var(--display); text-transform: uppercase; letter-spacing: .08em; }
+.ticker div { display: inline-flex; gap: 1.1em; padding-right: 1.1em; animation: tick 36s linear infinite; }
+.ticker i { font-style: normal; color: var(--ink); }
+@keyframes tick { to { transform: translateX(-50%); } }
+.homecoming .chapter { padding-top: clamp(70px, 12vh, 140px); }
+.ii-head { display: flex; align-items: center; gap: clamp(14px, 3vw, 44px); max-width: 1040px; margin: 0 auto clamp(70px, 11vh, 130px); }
+.numeral { display: inline-block; font: 800 clamp(8rem, 22vw, 17rem)/.78 var(--display); color: var(--navy); }
+.ii-head h2 { text-align: left; margin: 0; max-width: 13ch; color: var(--navy); font-size: clamp(2.4rem, 5.6vw, 4.6rem); }
+.homecoming .chapter-tag { color: var(--navy); opacity: .75; }
+.homecoming h3 { color: var(--navy); font-size: clamp(2.2rem, 4vw, 3.2rem); }
+.homecoming .coach-text p { color: #17202e; }
+.homecoming blockquote { border-color: var(--navy); color: var(--navy); }
+.homecoming .vlink { color: var(--navy); border-color: var(--navy); }
+.homecoming .vlink::before { color: var(--navy); }
+.homecoming .vlink:hover { background: var(--navy); color: var(--gold); }
+.homecoming .vlink:hover::before { color: var(--gold); }
+.homecoming .cap { background: var(--navy); color: var(--ink); }
+.homecoming .cap em { color: rgba(255,255,255,.7); }
+
+.coach { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+.coach.flip .card-wrap { order: 2; }
+.card-wrap { max-width: 430px; width: 100%; justify-self: center; }
+.tcard { position: relative; background: var(--navy); padding: 12px 12px 0; border-radius: 12px;
+  box-shadow: 0 26px 50px rgba(0,26,69,.35); transform: rotate(-2deg); }
+.flip .tcard { transform: rotate(2deg); }
+.tcard .pic { border-radius: 5px; overflow: hidden; }
+.tcard img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.plate { display: flex; flex-direction: column; gap: 4px; padding: 14px 6px 18px; color: var(--ink); }
+.plate b { font: 800 clamp(2.4rem, 4vw, 3rem)/.9 var(--display); text-transform: uppercase; color: var(--gold); }
+.plate span { font: 700 .82rem/1.2 var(--display); letter-spacing: .14em; text-transform: uppercase; }
+.stamp { position: absolute; top: 28px; right: -16px; background: var(--ink); color: var(--navy); padding: .55em .8em;
+  font: 800 1rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; transform: rotate(8deg); box-shadow: 0 5px 14px rgba(0,0,0,.3); }
+.flip .stamp { right: auto; left: -16px; transform: rotate(-8deg); }
+.card-wrap .cap { margin-top: 1.6rem; }
+@media (max-width: 760px) {
+  .ii-head { flex-direction: column; align-items: flex-start; }
+  .coach.flip .card-wrap { order: 0; }
+  .card-wrap { max-width: 340px; }
+}
+
+/* misc layout for wrapped images */
+.video .pic { position: absolute; inset: 0; overflow: hidden; }
+.gallery .pic { overflow: hidden; border-radius: 3px; }
+.habit-grid .pic { position: absolute; inset: 0; overflow: hidden; }
+.sec-head h2 { margin-bottom: 3rem; }
+
+/* ---------- Assemble-on-arrival system ----------
+   .assemble gets .in when it scrolls into view; each [data-a] child
+   animates from its own starting state, staggered by --d (and --o). */
+.assemble [data-a] {
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .85s cubic-bezier(.2,.7,.2,1), clip-path 1.05s cubic-bezier(.7,0,.25,1);
+  transition-delay: calc(var(--d, 0s) + var(--o, 0s));
+}
+.assemble [data-a^="wipe"] { clip-path: inset(0 0 0 0); }
+.assemble [data-a^="wipe"] img { transition: transform 1.5s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--d, 0s) + var(--o, 0s)); }
+.assemble [data-a="slam"] { transition-timing-function: ease, cubic-bezier(.3,1.5,.5,1), ease; }
+.assemble [data-a="drop"] { transition-timing-function: ease, cubic-bezier(.3,1.45,.55,1), ease; }
+.js .assemble:not(.in) [data-a="rise"]  { opacity: 0; transform: translateY(28px); }
+.js .assemble:not(.in) [data-a="slide"] { opacity: 0; transform: translateX(-44px); }
+.js .assemble:not(.in) [data-a="drop"]  { opacity: 0; transform: translateY(-40px) rotate(-12deg) scale(1.15); }
+.js .assemble:not(.in) [data-a="slam"]  { opacity: 0; transform: scale(2.2) rotate(-8deg); }
+.js .assemble:not(.in) [data-a="deal"]  { opacity: 0; transform: translateY(80px) rotate(-10deg) scale(.9); }
+.js .flip.assemble:not(.in) [data-a="deal"] { transform: translateY(80px) rotate(10deg) scale(.9); }
+.js .assemble:not(.in) [data-a="wipe"]    { clip-path: inset(0 100% 0 0); }
+.js .assemble:not(.in) [data-a="wipe-l"]  { clip-path: inset(0 0 0 100%); }
+.js .assemble:not(.in) [data-a="wipe-up"] { clip-path: inset(100% 0 0 0); }
+.js .assemble:not(.in) [data-a^="wipe"] img { transform: scale(1.18); }
+
+/* word-by-word headlines and quotes */
+.split .w { display: inline-block; transition: opacity .55s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+  transition-delay: calc(var(--i) * 38ms + var(--d, 0s)); }
+.js .assemble:not(.in) .split .w { opacity: 0; transform: translateY(.55em) rotate(4deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .assemble [data-a], .assemble [data-a] img, .split .w { transition: none !important; }
+  .ticker div { animation: none; }
+}
+.hero h1 .amp .w { margin-right: .25em; }
+@media (max-width: 760px) {
+  .coach { grid-template-columns: 1fr; }
+  .card-wrap { justify-self: start; margin-left: 8px; }
+}

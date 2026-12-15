@@ -298,3 +298,8 @@ all('.stickers a').forEach((sticker,i)=>sticker.addEventListener('click',event=>
  letters[i].click()
  letters[i].focus({preventScroll:true})
 }))
+
+// Links to #roll open the full gallery before scrolling to it.
+function openRoll(){const roll=document.getElementById('roll');if(roll)roll.open=true}
+document.querySelectorAll('a[href="#roll"]').forEach(link=>link.addEventListener('click',openRoll))
+if(location.hash==='#roll')openRoll()

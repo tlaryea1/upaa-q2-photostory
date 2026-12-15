@@ -609,3 +609,7 @@ h1 em,h2 em{font-style:normal;font-family:var(--slab);letter-spacing:-.045em;fon
  .closing-mark h2{margin-top:44px}
 }
 @media(prefers-reduced-motion:no-preference){.roster img{transition:transform .32s ease-out}}
+
+/* Link from the opening credits to the full roll */
+.roll-link{display:inline-block;margin-top:14px;padding-bottom:3px;font:600 14px/1.4 "Source Sans Pro",Arial,sans-serif;color:var(--gold);text-decoration:none;border-bottom:2px solid currentColor;letter-spacing:.02em}
+.roll-link:hover,.roll-link:focus-visible{color:#fff}
